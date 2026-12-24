@@ -1,18 +1,23 @@
 import { defineConfig } from 'vitest/config';
 
-// Dedicated Vitest config for Stryker's vitest runner.
-//
-// The Stryker vitest runner forces the threads pool, which cannot be combined
-// with the main config's `execArgv: ['--expose-gc']` (worker_threads + V8
-// flags hangs the run). This config uses the threads pool with a single
-// worker and excludes benchmark tests, which are slow to run for every
-// mutant and are not meaningful mutation targets.
+/**
+ * Vitest configuration used by Stryker's vitest runner (`npm run test:mutation`).
+ *
+ * The main vitest config pins `execArgv: ['--expose-gc']` on the worker pool.
+ * Stryker's vitest runner forces the `threads` pool, and worker_threads cannot
+ * be combined with that V8 flag — the run hangs. This dedicated config therefore
+ * uses the threads pool explicitly, restricts it to a single thread, and skips
+ * the benchmark suite, which is not meaningful under mutation testing.
+ */
 export default defineConfig({
   test: {
-    environment: 'node',
-    globals: true,
     pool: 'threads',
-    maxWorkers: 1,
-    exclude: ['**/node_modules/**', '**/dist/**', 'tests/benchmarks/**'],
+    poolOptions: {
+      threads: {
+        singleThread: true,
+      },
+    },
+    include: ['tests/**/*.test.ts'],
+    exclude: ['tests/benchmarks/**', 'node_modules/**'],
   },
 });
