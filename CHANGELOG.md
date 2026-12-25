@@ -1,3 +1,81 @@
+# [2.0.0](https://github.com/Gryd-lock/grydlock-oracle-adapter/compare/v1.3.0...v2.0.0) (2026-11-09)
+
+
+* refactor!: remove unused rate-limit, typed-fallback and default oracles; mark the rest experimental ([53dbc0f](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/53dbc0f64cd4e5953e1d3004d7df0d833c949e31))
+
+
+### Features
+
+* **contract:** add reference Soroban risk-oracle contract and testnet deploy script ([3568216](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/356821608f286f5e3f0167845eb36c4be1fac19b))
+* **soroban:** add live StellarRpcTransport and createSorobanOracle factory ([87ffa78](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/87ffa7830864d353f02745a9bfcbaa5834f2a3ed))
+
+
+### BREAKING CHANGES
+
+* withRateLimit, OracleRateLimitError, RateLimitOptions,
+RateLimitDenialDetails, BroadcastChannelLike, BucketMap, joinBucketMaps,
+typedFallbackOracle, AllDetailed, ElementIsDetailed and DefaultOracle are
+no longer exported.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+# [1.3.0](https://github.com/Gryd-lock/grydlock-oracle-adapter/compare/v1.2.0...v1.3.0) (2026-08-30)
+
+
+### Bug Fixes
+
+* **ci:** bump release workflow to Node 24 ([039a0f0](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/039a0f0549d8a36c35cee3d88a83a1939f53f538))
+* **docs:** document nested range/outcome fields for typedoc validation ([a1f67c1](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/a1f67c129d91ed5087f2bf2629a0db250e1c9060))
+* resolve CI build and supply-chain failures ([b7b89ec](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/b7b89ec61b652efe4d5f213e3b9ab74c3f5f7938))
+* resolve CI build and supply-chain failures ([15e2538](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/15e2538cf8fffac4bd3bd0718de43a371e831f5f))
+
+
+### Features
+
+* automate testkit fixture synchronization ([480691f](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/480691fcc880806357a09543fc8b8f5ba1926b3b))
+* **risk-decision:** add evidence-bearing decision contract and fail-closed numeric adapter ([df9b1d6](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/df9b1d63759d010c5138f96177cab1f0fdd7238e)), closes [#110](https://github.com/Gryd-lock/grydlock-oracle-adapter/issues/110)
+* **soroban:** scaffold finality-aware SorobanOracle protocol ([95c0551](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/95c0551e13afe8155d50a03172e379a08849c5da))
+
+# [1.2.0](https://github.com/Gryd-lock/grydlock-oracle-adapter/compare/v1.1.0...v1.2.0) (2026-08-22)
+
+
+### Bug Fixes
+
+* avoid a duplicate real call when a non-cancellable inner's request outlives full cancellation ([780d978](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/780d978face028b53aa5b4577445eb88652f8a3f))
+* correct the HALF_OPEN probe mock in its own cancellation test ([9ba66e3](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/9ba66e3eac739f09b24c51904f4df65fe1191204))
+* declare timer as const in getScoreCancellable to satisfy prefer-const ([23b3125](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/23b31257de34910e9e822fe63ef12dc57ed04d37))
+* drop type-only AllDetailed from smoke-test runtime export check ([6826c5d](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/6826c5d55a511a8f53b73d03ec3c1029f0b052a6))
+* drop unused process global from build.mjs's eslint directive ([ea26ef7](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/ea26ef79f0de43ebc15b92f688fe1961f8618f35))
+* export OracleCancelledError from the barrel alongside the rest of the error taxonomy ([ab864b8](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/ab864b8c580a53f7f4af3ae123ee5e39997dfa10))
+* make withTimeout's own output cancellable so composition propagates through it ([c440a8d](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/c440a8dcf468560679862986bf49d7d91fd72272))
+* race the OPEN-state fallback path against the cancellation signal ([2dbe022](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/2dbe022521178e44aead547d7b1e676db59df5d5))
+* reconcile smoke-test's expected exports with the merged public-api-surface barrel ([9174ea3](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/9174ea3775212e8b241f7a6691b1bc1eb5ccb808))
+* settle withTimeout's promise before abort so timeout wins the race ([8476fab](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/8476fabd43dbe70aa9db8c4fd82c2b03d5d9f024))
+* write dist package.json type markers, avoid DEP0190, parallelize builds ([96e8b24](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/96e8b248b90972b25c0fcfd116caa07d3d408114))
+
+
+### Features
+
+* add cancellable coalescing with abort-only-when-all-callers-cancel ([1d5887d](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/1d5887d11292a4bd07027525cd3a81d43e00cb55))
+* add cancellation support to CircuitBreakerOracle, preserving HALF_OPEN single-flight ([a126113](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/a126113f8d387ea5e1861834009b69c0f13839e1))
+* add cancellation support to FallbackOracle's tier chain ([ff199b0](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/ff199b021aa2a0400cfbbaffd007a624d27c3e50))
+* add optional cancellation contract and wire it into withTimeout ([9dc3d61](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/9dc3d61f7aef94f83eea023b1356e8cc1ce4302b))
+
+# [1.1.0](https://github.com/Gryd-lock/grydlock-oracle-adapter/compare/v1.0.2...v1.1.0) (2026-08-20)
+
+
+### Features
+
+* **api:** align public exports with documented package API ([ecc66de](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/ecc66de8580e3633b3c09545390083653c4a2758))
+
+## [1.0.2](https://github.com/Gryd-lock/grydlock-oracle-adapter/compare/v1.0.1...v1.0.2) (2026-08-20)
+
+
+### Bug Fixes
+
+* make the stale-heap-node test actually exercise the version check ([abbeba1](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/abbeba159864c659dcaf74a20aa77a739b849110))
+* use deterministic clock in maxEntries eviction test ([f5418a0](https://github.com/Gryd-lock/grydlock-oracle-adapter/commit/f5418a061adfdc2af47e6a4ba089462f8ae3a599))
+
 ## [1.0.1](https://github.com/Gryd-lock/grydlock-oracle-adapter/compare/v1.0.0...v1.0.1) (2026-08-11)
 
 ### Bug Fixes

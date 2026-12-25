@@ -3,6 +3,8 @@ import { Logger, noopLogger } from './Logger';
 
 /**
  * One destination to score as part of a batch call.
+ *
+ * @experimental
  */
 export interface BatchDestinationRequest {
   /** A Stellar address or asset identifier. */
@@ -15,7 +17,11 @@ export interface BatchDestinationRequest {
   priority?: number;
 }
 
-/** Per-call options for a batch request. */
+/**
+ * Per-call options for a batch request.
+ *
+ * @experimental
+ */
 export interface BatchCallOptions {
   /**
    * Milliseconds from now by which the batch should ideally finish. Items
@@ -27,19 +33,21 @@ export interface BatchCallOptions {
 }
 
 /**
- * How a single destination in a batch was resolved.
+ * How one destination's batch item was ultimately resolved.
  *
- * `'fulfilled'` and `'rejected'` mirror the wrapped oracle's success/failure
- * for the destination; `'deadline-rejected'` means the item was never
- * started because it could not be admitted with the target confidence.
+ * @experimental
  */
 export type BatchItemStatus = 'fulfilled' | 'rejected' | 'deadline-rejected';
 
-/** The individually-recoverable outcome of one destination in a batch. */
+/**
+ * The individually-recoverable outcome of one destination in a batch.
+ *
+ * @experimental
+ */
 export interface BatchItemResult {
-  /** The destination this result belongs to (echoes the request). */
+  /** The destination this result corresponds to, matching the original request. */
   destination: string;
-  /** How the destination was resolved (see {@link BatchItemStatus}). */
+  /** How this item was resolved. */
   status: BatchItemStatus;
   /** Present when `status === 'fulfilled'`. */
   score?: number;
@@ -47,7 +55,11 @@ export interface BatchItemResult {
   error?: unknown;
 }
 
-/** The outcome of a batch: one entry per input request, in the same order. */
+/**
+ * The outcome of one `getScores` call, one entry per requested destination.
+ *
+ * @experimental
+ */
 export interface BatchResult {
   /** Same length and order as the input `requests`, one entry per request. */
   results: BatchItemResult[];
@@ -56,19 +68,18 @@ export interface BatchResult {
 /**
  * Additive batch-scoring capability. Implementations must not require
  * changes to `RiskOracle`/`DetailedRiskOracle` consumers.
+ *
+ * @experimental
  */
 export interface BatchRiskOracle {
-  /**
-   * Score a batch of destinations with a shared deadline. Each destination
-   * is scored at most once (duplicates are coalesced); the returned results
-   * mirror the input order, one entry per request.
-   */
+  /** Scores every requested destination, subject to `options`'s deadline. */
   getScores(requests: BatchDestinationRequest[], options: BatchCallOptions): Promise<BatchResult>;
 }
 
 /**
- * Tunables for a batch-scoring implementation. Sensible defaults exist for
- * every field except `maxConcurrency`.
+ * Tunables for {@link toBatchOracle}.
+ *
+ * @experimental
  */
 export interface BatchRiskOracleOptions {
   /** Hard cap on concurrent in-flight calls to the wrapped oracle. */
@@ -105,7 +116,7 @@ export interface BatchRiskOracleOptions {
   minSamplesForEstimate?: number;
   /** Assumed latency used only before `minSamplesForEstimate` is reached. Default 250. */
   initialLatencyEstimateMs?: number;
-  /** Structured logger receiving internal scheduling events; defaults to the no-op logger. */
+  /** Logger for deadline rejections and per-item failures. Defaults to the no-op logger. */
   logger?: Logger;
 }
 
@@ -425,6 +436,8 @@ class BatchRiskOracleAdapter implements BatchRiskOracle {
  * existing `getScore` contract, so this works transparently over any
  * existing `RiskOracle`, including decorators like `CoalescingOracle` or
  * `CircuitBreakerOracle`.
+ *
+ * @experimental
  */
 export function toBatchOracle(
   oracle: RiskOracle,
